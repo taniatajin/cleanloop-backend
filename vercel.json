@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "echo Skipping tsc build, Vercel compiles api/index.ts itself",
   "functions": {
     "api/index.ts": {
       "maxDuration": 30
