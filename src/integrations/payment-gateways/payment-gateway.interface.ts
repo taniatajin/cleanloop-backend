@@ -1,4 +1,4 @@
-export type GatewayProvider = "SSLCOMMERZ" | "STRIPE";
+export type GatewayProvider = "SSLCOMMERZ";
 
 export type GatewayInitInput = {
   amount: number;

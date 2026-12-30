@@ -4,7 +4,7 @@ const paymentSchema = new Schema(
   {
     requestId: { type: Schema.Types.ObjectId, ref: "CollectionRequest", required: true },
     customerId: { type: String, required: true },
-    provider: { type: String, enum: ["SSLCOMMERZ", "STRIPE"], required: true },
+    provider: { type: String, enum: ["SSLCOMMERZ"], required: true },
     transactionId: { type: String, required: true, unique: true },
     providerTransactionId: { type: String },
     sessionId: { type: String },

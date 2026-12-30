@@ -1,6 +1,7 @@
 node_modules
 dist
 .mongo-data
+.vercel
 .env
 .env.local
 *.log

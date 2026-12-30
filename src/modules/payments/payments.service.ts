@@ -11,7 +11,6 @@ import { CollectionRequestModel } from "../requests/requests.model";
 import { AppUserModel } from "../users/users.model";
 import { createNotification } from "../notifications/notifications.service";
 import { recordAudit } from "../audit-logs/audit-logs.service";
-import { getStripe } from "../../integrations/payment-gateways/stripe.adapter";
 
 function generateTransactionId() {
   return `TXN-${Date.now()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
@@ -253,40 +252,3 @@ export async function handleSslcommerzCallback(outcome: "success" | "fail" | "ca
   return payment.toObject();
 }
 
-export async function handleStripeWebhook(rawBody: Buffer, signature: string | undefined) {
-  if (!env.STRIPE_WEBHOOK_SECRET) {
-    throw new AppError(503, "Stripe webhook is not configured", ERROR_CODES.INTERNAL_ERROR);
-  }
-  if (!signature) {
-    throw new AppError(400, "Missing Stripe signature", ERROR_CODES.VALIDATION_ERROR);
-  }
-
-  let event;
-  try {
-    event = getStripe().webhooks.constructEvent(rawBody, signature, env.STRIPE_WEBHOOK_SECRET);
-  } catch {
-    throw new AppError(400, "Invalid Stripe signature", ERROR_CODES.VALIDATION_ERROR);
-  }
-
-  if (event.type === "checkout.session.completed") {
-    const session = event.data.object as { id?: string; client_reference_id?: string | null; payment_status?: string };
-    if (session.payment_status === "paid" && session.client_reference_id) {
-      const payment = await PaymentModel.findOne({ transactionId: session.client_reference_id });
-      if (payment) {
-        payment.sessionId = session.id ?? payment.sessionId;
-        await payment.save();
-        await verifyPayment(String(payment._id));
-      }
-    }
-  }
-
-  if (event.type === "checkout.session.expired" || event.type === "checkout.session.async_payment_failed") {
-    const session = event.data.object as { client_reference_id?: string | null };
-    if (session.client_reference_id) {
-      const payment = await PaymentModel.findOne({ transactionId: session.client_reference_id });
-      if (payment) await markPaymentFailed(String(payment._id), "FAILED", "Stripe checkout failed");
-    }
-  }
-
-  return { received: true };
-}

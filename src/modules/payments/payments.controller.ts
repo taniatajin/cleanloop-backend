@@ -56,10 +56,3 @@ export async function sslcommerzIpn(req: Request, res: Response) {
   await paymentsService.handleSslcommerzCallback("success", req.body as Record<string, unknown>, true);
   return res.status(200).json({ received: true });
 }
-
-export async function stripeWebhook(req: Request, res: Response) {
-  const rawBody = req.body as Buffer;
-  const signature = req.headers["stripe-signature"];
-  await paymentsService.handleStripeWebhook(rawBody, Array.isArray(signature) ? signature[0] : signature);
-  return res.status(200).json({ received: true });
-}

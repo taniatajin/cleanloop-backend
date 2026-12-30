@@ -9,8 +9,6 @@ import { generalLimiter } from "./shared/middleware/rate-limit";
 import { notFound } from "./shared/middleware/not-found";
 import { AppError } from "./shared/errors/app-error";
 import { ERROR_CODES } from "./shared/errors/error-codes";
-import { asyncHandler } from "./shared/utils/async-handler";
-import { stripeWebhook } from "./modules/payments/payments.controller";
 import routes from "./routes";
 
 export function createApp() {
@@ -19,13 +17,6 @@ export function createApp() {
   app.set("trust proxy", 1);
   app.use(helmet());
   app.use(cors(corsOptions));
-
-  // Stripe webhook needs the raw request body for signature verification
-  app.post(
-    `${env.API_PREFIX}/payments/stripe/webhook`,
-    express.raw({ type: "application/json" }),
-    asyncHandler(stripeWebhook)
-  );
 
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true, limit: "1mb" }));

@@ -35,7 +35,7 @@ const envSchema = z.object({
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
 
-  PAYMENT_PROVIDER: z.enum(["sslcommerz", "stripe"]).default("sslcommerz"),
+  PAYMENT_PROVIDER: z.literal("sslcommerz").default("sslcommerz"),
   SSLCOMMERZ_STORE_ID: z.string().optional(),
   SSLCOMMERZ_STORE_PASSWORD: z.string().optional(),
   SSLCOMMERZ_IS_LIVE: boolFromString,
@@ -44,11 +44,6 @@ const envSchema = z.object({
   SSLCOMMERZ_FAIL_URL: z.string().optional(),
   SSLCOMMERZ_CANCEL_URL: z.string().optional(),
   SSLCOMMERZ_IPN_URL: z.string().optional(),
-
-  STRIPE_SECRET_KEY: z.string().optional(),
-  STRIPE_WEBHOOK_SECRET: z.string().optional(),
-  STRIPE_SUCCESS_URL: z.string().optional(),
-  STRIPE_CANCEL_URL: z.string().optional(),
 
   SEED_ADMIN_NAME: z.string().default("CleanLoop Admin"),
   SEED_ADMIN_EMAIL: z.string().email().default("admin@cleanloop.com"),

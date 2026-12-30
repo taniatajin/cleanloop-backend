@@ -28,4 +28,3 @@ paymentsCallbackRouter.post("/sslcommerz/success", asyncHandler(controller.sslco
 paymentsCallbackRouter.post("/sslcommerz/fail", asyncHandler(controller.sslcommerzCallback("fail")));
 paymentsCallbackRouter.post("/sslcommerz/cancel", asyncHandler(controller.sslcommerzCallback("cancel")));
 paymentsCallbackRouter.post("/sslcommerz/ipn", asyncHandler(controller.sslcommerzIpn));
-paymentsCallbackRouter.post("/stripe/webhook", asyncHandler(controller.stripeWebhook));
