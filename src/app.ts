@@ -1,5 +1,5 @@
 import express, { type NextFunction, type Request, type Response } from "express";
-import helmet from "helmet";
+import helmetModule from "helmet";
 import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
 import { env } from "./config/env.js";
@@ -10,6 +10,9 @@ import { notFound } from "./shared/middleware/not-found.js";
 import { AppError } from "./shared/errors/app-error.js";
 import { ERROR_CODES } from "./shared/errors/error-codes.js";
 import routes from "./routes/index.js";
+
+// Vercel's function builder resolves helmet's CommonJS types as a namespace.
+const helmet = helmetModule as unknown as () => import("express").RequestHandler;
 
 export function createApp() {
   const app = express();
