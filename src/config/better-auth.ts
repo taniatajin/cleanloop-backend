@@ -31,6 +31,12 @@ function createAuth() {
           }
         : {},
     plugins: [jwt()],
+    advanced: {
+      // Frontend and backend are on different Vercel subdomains (cross-site),
+      // so the session cookie must be sent on cross-origin fetch requests.
+      defaultCookieAttributes:
+        env.NODE_ENV === "production" ? { sameSite: "none", secure: true } : {},
+    },
     databaseHooks: {
       user: {
         create: {
