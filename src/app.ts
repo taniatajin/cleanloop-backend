@@ -2,14 +2,14 @@ import express, { type NextFunction, type Request, type Response } from "express
 import helmet from "helmet";
 import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
-import { env } from "./config/env";
-import { corsOptions } from "./config/cors";
-import { getAuth } from "./config/better-auth";
-import { generalLimiter } from "./shared/middleware/rate-limit";
-import { notFound } from "./shared/middleware/not-found";
-import { AppError } from "./shared/errors/app-error";
-import { ERROR_CODES } from "./shared/errors/error-codes";
-import routes from "./routes";
+import { env } from "./config/env.js";
+import { corsOptions } from "./config/cors.js";
+import { getAuth } from "./config/better-auth.js";
+import { generalLimiter } from "./shared/middleware/rate-limit.js";
+import { notFound } from "./shared/middleware/not-found.js";
+import { AppError } from "./shared/errors/app-error.js";
+import { ERROR_CODES } from "./shared/errors/error-codes.js";
+import routes from "./routes/index.js";
 
 export function createApp() {
   const app = express();

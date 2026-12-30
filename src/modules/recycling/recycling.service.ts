@@ -1,10 +1,10 @@
 import { Types } from "mongoose";
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { buildMeta, getPagination } from "../../shared/utils/pagination";
-import { CollectionRequestModel } from "../requests/requests.model";
-import { RecyclingRecordModel } from "./recycling.model";
-import { tryCompleteRequest } from "../requests/requests.service";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { buildMeta, getPagination } from "../../shared/utils/pagination.js";
+import { CollectionRequestModel } from "../requests/requests.model.js";
+import { RecyclingRecordModel } from "./recycling.model.js";
+import { tryCompleteRequest } from "../requests/requests.service.js";
 
 type RecyclingInput = {
   items: Array<{

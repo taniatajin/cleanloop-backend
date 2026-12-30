@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { ok } from "../../shared/utils/response";
-import * as dashboardService from "./dashboard.service";
+import { ok } from "../../shared/utils/response.js";
+import * as dashboardService from "./dashboard.service.js";
 
 export async function customerDashboard(req: Request, res: Response) {
   const data = await dashboardService.getCustomerDashboard(req.user!.userId);

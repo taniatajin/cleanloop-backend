@@ -1,5 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import { env } from "./env";
+import { env } from "./env.js";
 
 let client: GoogleGenAI | null = null;
 

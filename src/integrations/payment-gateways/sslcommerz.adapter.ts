@@ -1,13 +1,13 @@
-import { env } from "../../config/env";
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
+import { env } from "../../config/env.js";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
 import type {
   GatewayInitInput,
   GatewayInitResult,
   GatewayVerifyInput,
   GatewayVerifyResult,
   PaymentGateway,
-} from "./payment-gateway.interface";
+} from "./payment-gateway.interface.js";
 
 const SANDBOX_BASE = "https://sandbox.sslcommerz.com";
 const LIVE_BASE = "https://securepay.sslcommerz.com";

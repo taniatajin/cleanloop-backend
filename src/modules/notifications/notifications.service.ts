@@ -1,6 +1,6 @@
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { NotificationModel } from "./notifications.model";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { NotificationModel } from "./notifications.model.js";
 
 type CreateNotificationInput = {
   userId: string;

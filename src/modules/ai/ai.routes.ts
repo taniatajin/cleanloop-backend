@@ -1,10 +1,10 @@
 import { Router } from "express";
 import { z } from "zod";
-import { authenticate } from "../../shared/middleware/authenticate";
-import { aiLimiter } from "../../shared/middleware/rate-limit";
-import { validate } from "../../shared/middleware/validate";
-import { asyncHandler } from "../../shared/utils/async-handler";
-import { chat } from "./ai.controller";
+import { authenticate } from "../../shared/middleware/authenticate.js";
+import { aiLimiter } from "../../shared/middleware/rate-limit.js";
+import { validate } from "../../shared/middleware/validate.js";
+import { asyncHandler } from "../../shared/utils/async-handler.js";
+import { chat } from "./ai.controller.js";
 
 const chatSchema = z.object({
   message: z.string().min(1).max(1000),

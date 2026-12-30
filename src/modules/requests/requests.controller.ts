@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { created, ok, okPaginated } from "../../shared/utils/response";
-import * as requestsService from "./requests.service";
-import { recordAuditFromRequest } from "../audit-logs/audit-logs.service";
+import { created, ok, okPaginated } from "../../shared/utils/response.js";
+import * as requestsService from "./requests.service.js";
+import { recordAuditFromRequest } from "../audit-logs/audit-logs.service.js";
 
 export async function create(req: Request, res: Response) {
   const request = await requestsService.createRequest(req.user!.userId, req.body);

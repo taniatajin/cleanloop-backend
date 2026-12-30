@@ -1,6 +1,6 @@
-import rateLimit from "express-rate-limit";
-import { env } from "../../config/env";
-import { ERROR_CODES } from "../errors/error-codes";
+import { rateLimit } from "express-rate-limit";
+import { env } from "../../config/env.js";
+import { ERROR_CODES } from "../errors/error-codes.js";
 
 const base = {
   windowMs: env.RATE_LIMIT_WINDOW_MS,

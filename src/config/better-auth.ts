@@ -1,10 +1,10 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins";
-import { env } from "./env";
-import { getNativeClient, getNativeDb } from "./database";
-import { AppUserModel } from "../modules/users/users.model";
-import { ROLES } from "../shared/constants/roles";
+import { env } from "./env.js";
+import { getNativeClient, getNativeDb } from "./database.js";
+import { AppUserModel } from "../modules/users/users.model.js";
+import { ROLES } from "../shared/constants/roles.js";
 
 export type AuthInstance = ReturnType<typeof createAuth>;
 

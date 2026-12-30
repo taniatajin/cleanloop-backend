@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
-import { env } from "../../config/env";
-import { ok, okPaginated } from "../../shared/utils/response";
-import * as paymentsService from "./payments.service";
-import { recordAuditFromRequest } from "../audit-logs/audit-logs.service";
+import { env } from "../../config/env.js";
+import { ok, okPaginated } from "../../shared/utils/response.js";
+import * as paymentsService from "./payments.service.js";
+import { recordAuditFromRequest } from "../audit-logs/audit-logs.service.js";
 
 export async function initiate(req: Request, res: Response) {
   const result = await paymentsService.initiatePayment(

@@ -1,5 +1,5 @@
 import type { Request } from "express";
-import { AuditLogModel } from "./audit-logs.model";
+import { AuditLogModel } from "./audit-logs.model.js";
 
 type AuditInput = {
   actorId: string;

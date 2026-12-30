@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 import { createRemoteJWKSet, jwtVerify } from "jose";
-import { env } from "../../config/env";
-import { AppError } from "../errors/app-error";
-import { ERROR_CODES } from "../errors/error-codes";
-import { AppUserModel } from "../../modules/users/users.model";
+import { env } from "../../config/env.js";
+import { AppError } from "../errors/app-error.js";
+import { ERROR_CODES } from "../errors/error-codes.js";
+import { AppUserModel } from "../../modules/users/users.model.js";
 
 const jwksUrl = new URL(
   `${env.BETTER_AUTH_BASE_PATH}/jwks`,

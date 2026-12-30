@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { authenticate } from "../../shared/middleware/authenticate";
-import { asyncHandler } from "../../shared/utils/async-handler";
-import * as controller from "./notifications.controller";
+import { authenticate } from "../../shared/middleware/authenticate.js";
+import { asyncHandler } from "../../shared/utils/async-handler.js";
+import * as controller from "./notifications.controller.js";
 
 const router = Router();
 

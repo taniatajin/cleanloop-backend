@@ -1,7 +1,7 @@
-import { getGeminiClient, geminiModel, isGeminiConfigured } from "../../config/gemini";
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { WasteCategoryModel } from "../categories/categories.model";
+import { getGeminiClient, geminiModel, isGeminiConfigured } from "../../config/gemini.js";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { WasteCategoryModel } from "../categories/categories.model.js";
 
 const SYSTEM_INSTRUCTION = `You are CleanLoop Assistant, a helpful assistant for a smart waste collection and recycling platform in Bangladesh.
 You help users sort waste, understand recyclable categories, estimate weights, and use the platform.

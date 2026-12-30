@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
-import { env } from "../../config/env";
-import { isCloudinaryConfigured } from "../../config/cloudinary";
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { ok } from "../../shared/utils/response";
+import { env } from "../../config/env.js";
+import { isCloudinaryConfigured } from "../../config/cloudinary.js";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { ok } from "../../shared/utils/response.js";
 
 const ALLOWED_FOLDERS = ["categories", "requests", "collections", "avatars"];
 

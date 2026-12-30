@@ -1,19 +1,19 @@
 import { Types } from "mongoose";
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { buildMeta, getPagination } from "../../shared/utils/pagination";
-import { generateRequestNumber } from "../../shared/utils/generate-request-no";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { buildMeta, getPagination } from "../../shared/utils/pagination.js";
+import { generateRequestNumber } from "../../shared/utils/generate-request-no.js";
 import {
   ALLOWED_TRANSITIONS,
   type RequestStatus,
-} from "../../shared/constants/request-status";
-import { ROLES } from "../../shared/constants/roles";
-import { CollectionRequestModel } from "./requests.model";
-import { WasteCategoryModel } from "../categories/categories.model";
-import { ServiceAreaModel } from "../service-areas/service-areas.model";
-import { AppUserModel } from "../users/users.model";
-import { createNotification } from "../notifications/notifications.service";
-import { RecyclingRecordModel } from "../recycling/recycling.model";
+} from "../../shared/constants/request-status.js";
+import { ROLES } from "../../shared/constants/roles.js";
+import { CollectionRequestModel } from "./requests.model.js";
+import { WasteCategoryModel } from "../categories/categories.model.js";
+import { ServiceAreaModel } from "../service-areas/service-areas.model.js";
+import { AppUserModel } from "../users/users.model.js";
+import { createNotification } from "../notifications/notifications.service.js";
+import { RecyclingRecordModel } from "../recycling/recycling.model.js";
 
 type Actor = { userId: string; role: string };
 
@@ -93,7 +93,7 @@ export async function createRequest(
   );
 
   const request = await CollectionRequestModel.create({
-    requestNumber: generateRequestNumber(),
+    requestNumber: await generateRequestNumber(),
     customerId,
     serviceAreaId: area._id,
     items,

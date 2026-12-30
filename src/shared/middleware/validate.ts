@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import type { ZodType } from "zod";
-import { AppError } from "../errors/app-error";
-import { ERROR_CODES } from "../errors/error-codes";
+import { AppError } from "../errors/app-error.js";
+import { ERROR_CODES } from "../errors/error-codes.js";
 
 type ValidationSchema = Partial<{
   body: ZodType;

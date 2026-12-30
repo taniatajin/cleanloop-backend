@@ -1,14 +1,14 @@
 import { Router } from "express";
-import { authenticate } from "../../shared/middleware/authenticate";
-import { authorize } from "../../shared/middleware/authorize";
-import { validate } from "../../shared/middleware/validate";
-import { ROLES } from "../../shared/constants/roles";
-import { asyncHandler } from "../../shared/utils/async-handler";
-import * as categoriesController from "../categories/categories.controller";
-import * as categoriesValidation from "../categories/categories.validation";
-import * as areasController from "../service-areas/service-areas.controller";
-import * as areasValidation from "../service-areas/service-areas.validation";
-import * as operatorsController from "./operators.controller";
+import { authenticate } from "../../shared/middleware/authenticate.js";
+import { authorize } from "../../shared/middleware/authorize.js";
+import { validate } from "../../shared/middleware/validate.js";
+import { ROLES } from "../../shared/constants/roles.js";
+import { asyncHandler } from "../../shared/utils/async-handler.js";
+import * as categoriesController from "../categories/categories.controller.js";
+import * as categoriesValidation from "../categories/categories.validation.js";
+import * as areasController from "../service-areas/service-areas.controller.js";
+import * as areasValidation from "../service-areas/service-areas.validation.js";
+import * as operatorsController from "./operators.controller.js";
 
 export const adminCategoriesRouter = Router();
 adminCategoriesRouter.use(authenticate, authorize(ROLES.ADMIN));

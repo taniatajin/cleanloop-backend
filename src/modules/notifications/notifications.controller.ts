@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { ok } from "../../shared/utils/response";
-import * as notificationsService from "./notifications.service";
+import { ok } from "../../shared/utils/response.js";
+import * as notificationsService from "./notifications.service.js";
 
 export async function listMine(req: Request, res: Response) {
   const result = await notificationsService.listMyNotifications(req.user!.userId);

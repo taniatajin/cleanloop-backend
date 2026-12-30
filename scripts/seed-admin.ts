@@ -1,8 +1,8 @@
-import { env } from "../src/config/env";
-import { connectDatabase, disconnectDatabase } from "../src/config/database";
-import { getAuth } from "../src/config/better-auth";
-import { AppUserModel } from "../src/modules/users/users.model";
-import { ROLES } from "../src/shared/constants/roles";
+import { env } from "../src/config/env.js";
+import { connectDatabase, disconnectDatabase } from "../src/config/database.js";
+import { getAuth } from "../src/config/better-auth.js";
+import { AppUserModel } from "../src/modules/users/users.model.js";
+import { ROLES } from "../src/shared/constants/roles.js";
 
 async function seedAdmin() {
   await connectDatabase();

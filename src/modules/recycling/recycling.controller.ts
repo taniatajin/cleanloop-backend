@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { created, ok, okPaginated } from "../../shared/utils/response";
-import * as recyclingService from "./recycling.service";
+import { created, ok, okPaginated } from "../../shared/utils/response.js";
+import * as recyclingService from "./recycling.service.js";
 
 export async function submit(req: Request, res: Response) {
   const request = await recyclingService.submitRecycling(

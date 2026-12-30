@@ -1,13 +1,13 @@
-import { CollectionRequestModel } from "../requests/requests.model";
-import { PaymentModel } from "../payments/payments.model";
-import { RecyclingRecordModel } from "../recycling/recycling.model";
-import { AppUserModel } from "../users/users.model";
+import { Types } from "mongoose";
+import { CollectionRequestModel } from "../requests/requests.model.js";
+import { PaymentModel } from "../payments/payments.model.js";
+import { RecyclingRecordModel } from "../recycling/recycling.model.js";
+import { AppUserModel } from "../users/users.model.js";
 
 const OBJECT_ID_RE = /^[a-f\d]{24}$/i;
 
 function toObjectId(value: string) {
   if (!OBJECT_ID_RE.test(value)) return null;
-  const { Types } = require("mongoose") as typeof import("mongoose");
   return new Types.ObjectId(value);
 }
 

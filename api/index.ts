@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { connectDatabase } from "../src/config/database";
-import { createApp } from "../src/app";
+import { connectDatabase } from "../src/config/database.js";
+import { createApp } from "../src/app.js";
 
 const app = createApp();
 

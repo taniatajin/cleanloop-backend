@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import type { Role } from "../constants/roles";
-import { AppError } from "../errors/app-error";
-import { ERROR_CODES } from "../errors/error-codes";
+import type { Role } from "../constants/roles.js";
+import { AppError } from "../errors/app-error.js";
+import { ERROR_CODES } from "../errors/error-codes.js";
 
 export function authorize(...roles: Role[]) {
   return (req: Request, _res: Response, next: NextFunction) => {

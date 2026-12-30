@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { authenticate } from "../../shared/middleware/authenticate";
-import { authorize } from "../../shared/middleware/authorize";
-import { ROLES } from "../../shared/constants/roles";
-import { asyncHandler } from "../../shared/utils/async-handler";
-import * as controller from "./dashboard.controller";
+import { authenticate } from "../../shared/middleware/authenticate.js";
+import { authorize } from "../../shared/middleware/authorize.js";
+import { ROLES } from "../../shared/constants/roles.js";
+import { asyncHandler } from "../../shared/utils/async-handler.js";
+import * as controller from "./dashboard.controller.js";
 
 export const customerDashboardRouter = Router();
 customerDashboardRouter.use(authenticate, authorize(ROLES.CUSTOMER));

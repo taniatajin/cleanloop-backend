@@ -1,16 +1,16 @@
 import crypto from "node:crypto";
 import mongoose, { Types } from "mongoose";
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { buildMeta, getPagination } from "../../shared/utils/pagination";
-import { env } from "../../config/env";
-import { getPaymentGateway } from "../../config/payment";
-import { supportsTransactions } from "../../config/database";
-import { PaymentModel } from "./payments.model";
-import { CollectionRequestModel } from "../requests/requests.model";
-import { AppUserModel } from "../users/users.model";
-import { createNotification } from "../notifications/notifications.service";
-import { recordAudit } from "../audit-logs/audit-logs.service";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { buildMeta, getPagination } from "../../shared/utils/pagination.js";
+import { env } from "../../config/env.js";
+import { getPaymentGateway } from "../../config/payment.js";
+import { supportsTransactions } from "../../config/database.js";
+import { PaymentModel } from "./payments.model.js";
+import { CollectionRequestModel } from "../requests/requests.model.js";
+import { AppUserModel } from "../users/users.model.js";
+import { createNotification } from "../notifications/notifications.service.js";
+import { recordAudit } from "../audit-logs/audit-logs.service.js";
 
 function generateTransactionId() {
   return `TXN-${Date.now()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;

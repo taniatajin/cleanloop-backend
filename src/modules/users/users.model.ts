@@ -1,5 +1,5 @@
 import mongoose, { Schema, type InferSchemaType } from "mongoose";
-import { ROLES } from "../../shared/constants/roles";
+import { ROLES } from "../../shared/constants/roles.js";
 
 const imageSchema = new Schema(
   {

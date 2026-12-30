@@ -1,30 +1,30 @@
 import { Router } from "express";
-import usersRouter from "../modules/users/users.routes";
-import categoriesRouter from "../modules/categories/categories.routes";
-import serviceAreasRouter from "../modules/service-areas/service-areas.routes";
-import notificationsRouter from "../modules/notifications/notifications.routes";
-import uploadsRouter from "../modules/uploads/uploads.routes";
-import aiRouter from "../modules/ai/ai.routes";
+import usersRouter from "../modules/users/users.routes.js";
+import categoriesRouter from "../modules/categories/categories.routes.js";
+import serviceAreasRouter from "../modules/service-areas/service-areas.routes.js";
+import notificationsRouter from "../modules/notifications/notifications.routes.js";
+import uploadsRouter from "../modules/uploads/uploads.routes.js";
+import aiRouter from "../modules/ai/ai.routes.js";
 import {
   customerRequestsRouter,
   operatorRequestsRouter,
   adminRequestsRouter,
-} from "../modules/requests/requests.routes";
+} from "../modules/requests/requests.routes.js";
 import {
   customerPaymentsRouter,
   paymentsCallbackRouter,
-} from "../modules/payments/payments.routes";
-import { operatorRecyclingRouter, adminRecyclingRouter } from "../modules/recycling/recycling.routes";
+} from "../modules/payments/payments.routes.js";
+import { operatorRecyclingRouter, adminRecyclingRouter } from "../modules/recycling/recycling.routes.js";
 import {
   customerDashboardRouter,
   operatorDashboardRouter,
   adminDashboardRouter,
-} from "../modules/dashboard/dashboard.routes";
+} from "../modules/dashboard/dashboard.routes.js";
 import {
   adminCategoriesRouter,
   adminServiceAreasRouter,
   adminOperatorsRouter,
-} from "../modules/users/admin.routes";
+} from "../modules/users/admin.routes.js";
 
 const router = Router();
 

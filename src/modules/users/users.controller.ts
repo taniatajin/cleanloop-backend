@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
-import * as usersService from "./users.service";
-import { ok } from "../../shared/utils/response";
+import * as usersService from "./users.service.js";
+import { ok } from "../../shared/utils/response.js";
 
 export const updateProfileSchema = z.object({
   name: z.string().min(2).max(80).optional(),

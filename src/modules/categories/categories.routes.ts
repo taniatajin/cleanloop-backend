@@ -1,6 +1,6 @@
 import { Router } from "express";
-import * as controller from "./categories.controller";
-import { asyncHandler } from "../../shared/utils/async-handler";
+import * as controller from "./categories.controller.js";
+import { asyncHandler } from "../../shared/utils/async-handler.js";
 
 const router = Router();
 

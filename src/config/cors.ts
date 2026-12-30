@@ -1,5 +1,5 @@
 import type { CorsOptions } from "cors";
-import { allowedOrigins } from "./env";
+import { allowedOrigins } from "./env.js";
 
 export const corsOptions: CorsOptions = {
   origin(origin, callback) {

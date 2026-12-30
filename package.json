@@ -2,6 +2,7 @@
   "name": "cleanloop-backend",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "CleanLoop API — smart waste collection and recycling platform",
   "main": "dist/src/server.js",
   "engines": {

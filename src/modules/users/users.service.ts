@@ -1,8 +1,8 @@
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { AppUserModel } from "./users.model";
-import { getAuth } from "../../config/better-auth";
-import { ROLES, type Role } from "../../shared/constants/roles";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { AppUserModel } from "./users.model.js";
+import { getAuth } from "../../config/better-auth.js";
+import { ROLES, type Role } from "../../shared/constants/roles.js";
 
 export async function getMyProfile(authUserId: string) {
   const profile = await AppUserModel.findOne({ authUserId }).lean();

@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { authenticate } from "../../shared/middleware/authenticate";
-import { authorize } from "../../shared/middleware/authorize";
-import { validate } from "../../shared/middleware/validate";
-import { ROLES } from "../../shared/constants/roles";
-import { asyncHandler } from "../../shared/utils/async-handler";
-import * as controller from "./recycling.controller";
-import * as validation from "./recycling.validation";
+import { authenticate } from "../../shared/middleware/authenticate.js";
+import { authorize } from "../../shared/middleware/authorize.js";
+import { validate } from "../../shared/middleware/validate.js";
+import { ROLES } from "../../shared/constants/roles.js";
+import { asyncHandler } from "../../shared/utils/async-handler.js";
+import * as controller from "./recycling.controller.js";
+import * as validation from "./recycling.validation.js";
 
 export const operatorRecyclingRouter = Router();
 operatorRecyclingRouter.use(authenticate, authorize(ROLES.OPERATOR));

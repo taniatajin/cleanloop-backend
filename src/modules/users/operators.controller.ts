@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
 import { z } from "zod";
-import { created, ok } from "../../shared/utils/response";
-import * as usersService from "./users.service";
-import { recordAuditFromRequest } from "../audit-logs/audit-logs.service";
+import { created, ok } from "../../shared/utils/response.js";
+import * as usersService from "./users.service.js";
+import { recordAuditFromRequest } from "../audit-logs/audit-logs.service.js";
 
 export const createOperatorSchema = z.object({
   name: z.string().min(2).max(80),
@@ -49,7 +49,7 @@ export async function remove(req: Request, res: Response) {
 }
 
 export async function adminListCategories(req: Request, res: Response) {
-  const service = await import("../categories/categories.service");
+  const service = await import("../categories/categories.service.js");
   const { items, meta } = await service.listCategories(req.query as Record<string, unknown>);
   return res.status(200).json({ success: true, message: "Success", data: items, meta });
 }

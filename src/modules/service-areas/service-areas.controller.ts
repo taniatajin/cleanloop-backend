@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import { created, ok, okPaginated } from "../../shared/utils/response";
-import * as serviceAreasService from "./service-areas.service";
+import { created, ok, okPaginated } from "../../shared/utils/response.js";
+import * as serviceAreasService from "./service-areas.service.js";
 
 export async function listPublic(_req: Request, res: Response) {
   const areas = await serviceAreasService.listActiveServiceAreas();

@@ -1,7 +1,7 @@
-import { AppError } from "../../shared/errors/app-error";
-import { ERROR_CODES } from "../../shared/errors/error-codes";
-import { buildMeta, getPagination } from "../../shared/utils/pagination";
-import { WasteCategoryModel } from "./categories.model";
+import { AppError } from "../../shared/errors/app-error.js";
+import { ERROR_CODES } from "../../shared/errors/error-codes.js";
+import { buildMeta, getPagination } from "../../shared/utils/pagination.js";
+import { WasteCategoryModel } from "./categories.model.js";
 
 type CategoryInput = {
   name: string;
