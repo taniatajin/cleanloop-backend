@@ -18,6 +18,12 @@ export function createApp() {
   const app = express();
 
   app.set("trust proxy", 1);
+  app.use((req, res, next) => {
+    const requestId = (req.headers["x-request-id"] as string) || `req-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    res.setHeader("X-Request-Id", requestId);
+    (req as Request & { requestId?: string }).requestId = requestId;
+    next();
+  });
   app.use(helmet());
   app.use(cors(corsOptions));
 
