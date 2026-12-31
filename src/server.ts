@@ -22,6 +22,13 @@ async function bootstrap() {
 
   process.on("SIGINT", () => void shutdown("SIGINT"));
   process.on("SIGTERM", () => void shutdown("SIGTERM"));
+
+  process.on("uncaughtException", (error) => {
+    console.error("Uncaught exception:", error);
+  });
+  process.on("unhandledRejection", (reason) => {
+    console.error("Unhandled promise rejection:", reason);
+  });
 }
 
 bootstrap().catch((error) => {
