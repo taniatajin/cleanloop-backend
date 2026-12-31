@@ -1,4 +1,5 @@
 import { Router } from "express";
+import mongoose from "mongoose";
 import usersRouter from "../modules/users/users.routes.js";
 import categoriesRouter from "../modules/categories/categories.routes.js";
 import serviceAreasRouter from "../modules/service-areas/service-areas.routes.js";
@@ -28,8 +29,14 @@ import {
 
 const router = Router();
 
-router.get("/health", (_req, res) => {
-  res.json({ success: true, message: "CleanLoop API is healthy", data: { status: "ok" } });
+router.get("/health", async (_req, res) => {
+  const dbState = mongoose.connection.readyState;
+  const dbStatus = dbState === 1 ? "connected" : dbState === 2 ? "connecting" : "disconnected";
+  res.json({
+    success: true,
+    message: "CleanLoop API is healthy",
+    data: { status: "ok", database: dbStatus },
+  });
 });
 
 // Public
