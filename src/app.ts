@@ -77,7 +77,7 @@ export function createApp() {
       return;
     }
 
-    console.error("Unhandled error:", { requestId: (req as Request & { requestId?: string }).requestId, err });
+    console.error("Unhandled error:", { requestId: (_req as Request & { requestId?: string }).requestId, err });
     res.status(500).json({
       success: false,
       message: env.NODE_ENV === "production" ? "Internal server error" : (err as Error)?.message || "Internal server error",
