@@ -1,5 +1,6 @@
 import { Router } from "express";
 import mongoose from "mongoose";
+import { env } from "../config/env.js";
 import usersRouter from "../modules/users/users.routes.js";
 import categoriesRouter from "../modules/categories/categories.routes.js";
 import serviceAreasRouter from "../modules/service-areas/service-areas.routes.js";
@@ -28,6 +29,13 @@ import {
 } from "../modules/users/admin.routes.js";
 
 const router = Router();
+
+router.get("/version", (_req, res) => {
+  res.json({
+    success: true,
+    data: { name: env.APP_NAME, version: "1.0.0", node: process.version },
+  });
+});
 
 router.get("/health", async (_req, res) => {
   const dbState = mongoose.connection.readyState;
